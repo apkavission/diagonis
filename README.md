@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexaLab Diagnostics — Phase 1
 
-## Getting Started
+Reusable diagnostic-centre website and management platform starter.
 
-First, run the development server:
+## 1. Create the project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+npx create-next-app@latest nexalab-diagnostics --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm
+cd nexalab-diagnostics
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+When asked about React Compiler, choose **No** for this starter.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Replace the starter files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy the contents of this Phase 1 package into the project folder and allow files to be replaced. The `src` directory and root configuration files are included.
 
-## Learn More
+## 3. Install dependencies
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+npm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 4. Start development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+npm run dev
+```
 
-## Deploy on Vercel
+Open http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 5. Verify production compilation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+npm run build
+```
+
+## Phase 1 includes
+
+- Tailwind CSS v4 styling foundation
+- Dark-first theme provider with light-mode toggle
+- Shared public header and footer
+- Responsive navigation
+- Motion reveal and animated CTA components
+- Reusable online image component using Next Image
+- Homepage visual foundation
+- Reduced-motion support
+- Supabase packages installed for later secure backend phases
+
+## Important
+
+This is the reusable NexaLab starter brand. Replace brand-specific copy, contact information, locations, services, prices, team details, and credentials only after the actual client confirms them. Do not enter real patient data in this starter.
+
+Supabase credentials are intentionally not configured in Phase 1. Authentication, database schema, RLS, and private report storage will be implemented in their dedicated phases."# diagonis" 
