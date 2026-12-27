@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #071b2b;
+  --surface: #0c2639;
+  --surface-2: #103247;
+  --foreground: #f5fbfc;
+  --muted: #a9bbc7;
+  --border: rgba(169, 187, 199, 0.16);
+  --primary: #00b8a9;
+  --aqua: #43d9d0;
+  --mint: #b8f3df;
+  --page: #071b2b;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f2f8f8;
+  --surface: #ffffff;
+  --surface-2: #e8f3f2;
+  --foreground: #092638;
+  --muted: #58717d;
+  --border: rgba(9, 38, 56, 0.12);
+  --primary: #009e94;
+  --aqua: #16bdb3;
+  --mint: #d4f5e9;
+  --page: #f2f8f8;
+  --shadow: 0 24px 80px rgba(9, 38, 56, 0.10);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
-  background: var(--background);
+  margin: 0;
+  background: var(--page);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color .35s ease, color .35s ease;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+::selection { background: rgba(0, 184, 169, .3); color: var(--foreground); }
+
+.page-shell { min-height: 100vh; overflow: clip; background: var(--page); }
+.container-wide { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 9px; color: var(--aqua);
+  font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 4%, #b8f3df 48%, #43d9d0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="light"] .gradient-text {
+  background-image: linear-gradient(100deg, #092638 4%, #008e87 100%);
+}
+.glass-panel {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+.grid-glow {
+  background-image: linear-gradient(rgba(67,217,208,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67,217,208,.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.cta-glow { position: relative; isolation: isolate; }
+.cta-glow::before {
+  content: ""; position: absolute; z-index: -1; inset: -5px; border-radius: inherit;
+  background: linear-gradient(110deg, #00b8a9, #43d9d0, #b8f3df, #00b8a9);
+  background-size: 240% 100%; filter: blur(12px); opacity: .42;
+  animation: ctaGlow 4s linear infinite;
+}
+@keyframes ctaGlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+@keyframes orbit { from { transform: rotate(0deg) translateX(9px) rotate(0deg); } to { transform: rotate(360deg) translateX(9px) rotate(-360deg); } }
+@keyframes sheen { 0% { transform: translateX(-120%); } 55%,100% { transform: translateX(220%); } }
+.float-slow { animation: floatY 7s ease-in-out infinite; }
+.float-delayed { animation: floatY 8s ease-in-out 1.2s infinite; }
+.orbit-slow { animation: orbit 18s linear infinite; }
+.image-overlay { background: linear-gradient(90deg, rgba(4,19,31,.88), rgba(4,19,31,.40) 58%, rgba(4,19,31,.12)); }
+:root[data-theme="light"] .image-overlay { background: linear-gradient(90deg, rgba(4,19,31,.82), rgba(4,19,31,.32) 58%, rgba(4,19,31,.08)); }
+
+@media (max-width: 640px) {
+  .container-wide { width: min(100% - 32px, 1240px); }
+  .grid-glow { background-size: 38px 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
